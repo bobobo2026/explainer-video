@@ -1,15 +1,24 @@
 # explainer-video
 
-**An Agent Skill that turns a topic, an open-source project, or an idea into a finished Chinese explainer short video** — narration, word-level captions, music, sound effects, a mixed master, a quality rubric, and per-platform copy included.
+**Turn a Chinese script into a narrated whiteboard or vertical explainer.** A word-level timeline ties captions, scene changes and sound cues to the same recording.
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Docs site](https://bobobo2026.github.io/explainer-video/) · [llms.txt](https://bobobo2026.github.io/explainer-video/llms.txt)
+[简体中文](README.zh-CN.md) · [Production guide](SKILL.md) · [Review rubric](core/quality-rubric.md) · [Docs](https://bobobo2026.github.io/explainer-video/)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-orange.svg)](SKILL.md)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-green.svg)](https://bobobo2026.github.io/explainer-video/)
-![Version](https://img.shields.io/badge/version-v3-lightgrey.svg)
+[![Six-second silent storyboard comparing browser, local and cloud AI tools](examples/preview.gif)](examples/preview.sh)
 
----
+## Make your first MP4
+
+Use Git, Bash and FFmpeg with libx264 on macOS or Linux.
+
+```sh
+git clone --depth 1 https://github.com/bobobo2026/explainer-video.git
+cd explainer-video
+bash examples/preview.sh
+```
+
+Open `preview.mp4` and `sheet.png` in the new folder printed under `out/`. The silent six-second storyboard uses [six existing whiteboard stills](styles/handdrawn/assets/reference/). It exercises the [production contact-sheet script](core/scripts/contact_sheet.sh) without an agent, speech synthesis or a model key.
+
+Already have a video? Run `bash core/scripts/contact_sheet.sh my-video.mp4 review.png 2.5 4` from the repo root to inspect one frame every 2.5 seconds in a 4 × 6 grid. Choose a fresh output name. The script overwrites an existing sheet.
 
 ## What is explainer-video?
 

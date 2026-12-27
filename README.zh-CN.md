@@ -1,15 +1,24 @@
 # explainer-video
 
-**一个把「话题 / 开源项目 / 知识点」做成中文科普短视频的 Agent Skill** —— 口播、逐字字幕、配乐、音效、混音母版、质检评分表、各平台文案，一次交付。
+**把中文讲稿变成跟着口播走的画面。** 同一套逐字时间轴可以驱动手绘白板和竖屏讲解，换配音后再对齐字幕、动画和音效。
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [文档站](https://bobobo2026.github.io/explainer-video/zh.html) · [llms.txt](https://bobobo2026.github.io/explainer-video/llms.txt)
+[English](README.md) · [制作流程](SKILL.md) · [逐镜质检表](core/quality-rubric.md) · [项目文档](https://bobobo2026.github.io/explainer-video/zh.html)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-orange.svg)](SKILL.md)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-green.svg)](https://bobobo2026.github.io/explainer-video/zh.html)
-![Version](https://img.shields.io/badge/version-v3-lightgrey.svg)
+[![六秒无声分镜，依次展示网页、本地和云端三种 AI 工具](examples/preview.gif)](examples/preview.sh)
 
----
+## 先做一个能打开的 MP4
+
+只需 Git、Bash 和支持 libx264 的 FFmpeg。在 macOS 或 Linux 终端运行：
+
+```sh
+git clone --depth 1 https://github.com/bobobo2026/explainer-video.git
+cd explainer-video
+bash examples/preview.sh
+```
+
+每次运行都会在 `out/` 下新建一个目录。打开 `preview.mp4` 看 6 秒静音分镜，打开 `sheet.png` 检查每一秒的字幕和构图。示例用的是[仓库里的六张白板参考帧](styles/handdrawn/assets/reference/)，会调用[正式抽帧脚本](core/scripts/contact_sheet.sh)，不需要安装 Agent 或调用合成语音。
+
+手里已有成片？在仓库根目录运行 `bash core/scripts/contact_sheet.sh my-video.mp4 review.png 2.5 4`，每 2.5 秒取一帧，排成 4 列、6 行。请使用新文件名，脚本会覆盖同名图片。
 
 ## explainer-video 是什么？
 
